@@ -23,7 +23,9 @@ jobs:
           pip install --break-system-packages --upgrade cython==0.29.36 buildozer setuptools wheel
 
       - name: Build APK
-        run: buildozer android debug
+        env:
+          ANDROID_ACCEPT_SDK_LICENSE: "1"
+        run: yes | buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
